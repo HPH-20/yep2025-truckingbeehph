@@ -1,0 +1,288 @@
+/* === THIẾT LẬP CƠ BẢN & BIẾN MÀU SẮC === */
+:root {
+    --gold-primary: #d4af37;
+    --gold-secondary: #fce205;
+    --gold-gradient: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+    --red-deep: #6e0202;
+    --red-ruby: #9b111e;
+    --dark-bg: #1a0505;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 215, 0, 0.3);
+    --text-light: #fffaf0;
+    --font-main: 'Montserrat', sans-serif;
+    --font-script: 'Dancing Script', cursive;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* === HIỆU ỨNG NỀN CAO CẤP (LUXURY BOKEH) === */
+.luxury-bokeh {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Nền Gradient đỏ Ruby sâu thẳm */
+    background: radial-gradient(circle at center, var(--red-ruby) 0%, var(--red-deep) 60%, var(--dark-bg) 100%);
+    z-index: -2;
+}
+
+.luxury-bokeh::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Tạo hiệu ứng đốm sáng mờ ảo di chuyển */
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.15) 0%, transparent 20%),
+        radial-gradient(circle at 80% 70%, rgba(255, 69, 0, 0.1) 0%, transparent 25%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 35%);
+    filter: blur(20px);
+    animation: bokehMove 15s infinite alternate ease-in-out;
+    z-index: -1;
+}
+
+@keyframes bokehMove {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.1) translate(-2%, 2%); }
+}
+
+.gold-dust-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 15;
+}
+
+/* === THIỆP MỜI GLASSMORPHISM === */
+.invitation-card.glass-effect {
+    /* Hiệu ứng kính mờ sang trọng */
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px) saturate(120%);
+    -webkit-backdrop-filter: blur(15px) saturate(120%);
+    /* Viền vàng kim loại mỏng tinh tế */
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid rgba(255, 255, 255, 0.4); /* Highlight cạnh trên */
+    border-radius: 30px;
+    padding: 40px 30px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    /* Bóng đổ đa lớp tạo chiều sâu 3D */
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.4),
+        0 0 50px rgba(212, 175, 55, 0.1) inset; /* Glow nhẹ bên trong */
+    position: relative;
+    z-index: 10;
+    animation: cardEntrance 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    overflow: hidden;
+}
+
+@keyframes cardEntrance {
+    0% { opacity: 0; transform: translateY(50px) scale(0.9); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* === TYPOGRAPHY & HEADER === */
+.gradient-text {
+    /* Tạo màu chữ gradient vàng kim loại */
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.main-title {
+    font-family: var(--font-script);
+    font-size: clamp(2.5rem, 5vw, 4rem); /* Responsive font size */
+    margin: 0;
+    line-height: 1.2;
+}
+
+.separator-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px 0 30px;
+}
+
+.separator-line {
+    height: 1px;
+    flex-grow: 1;
+    background: linear-gradient(to right, transparent, var(--gold-primary), transparent);
+    max-width: 100px;
+}
+
+.department-name {
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--text-light);
+    margin: 0 15px;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+/* === BODY CONTENT === */
+.greeting { font-size: 1.2rem; color: var(--gold-secondary); margin-bottom: 5px; }
+.formal-invite { font-weight: 300; margin-bottom: 5px; font-size: 0.9rem; opacity: 0.8;}
+.guest-name { font-size: 2rem; margin: 10px 0; font-weight: 800; }
+.invite-message { font-size: 1rem; line-height: 1.6; margin-bottom: 30px; opacity: 0.9;}
+.invite-message strong { color: var(--gold-secondary); }
+
+/* === HERO IMAGE (Cổng Ánh Sáng) === */
+.hero-image-wrapper {
+    position: relative;
+    margin: 30px auto;
+    max-width: 90%;
+    border-radius: 20px;
+    /* Tạo khung viền phát sáng */
+    padding: 5px;
+    background: var(--gold-gradient);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: floating 6s ease-in-out infinite;
+}
+
+.glow-effect {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 20px;
+    background: radial-gradient(circle, rgba(255,215,0,0.4) 0%, transparent 70%);
+    filter: blur(15px);
+    z-index: -1;
+    animation: pulseGold 3s infinite alternate;
+}
+
+.party-image {
+    width: 100%;
+    display: block;
+    border-radius: 16px; /* Nhỏ hơn wrapper một chút */
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+@keyframes pulseGold {
+    0% { opacity: 0.5; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1.05); }
+}
+
+/* === EVENT DETAILS (Glass Boxes) === */
+.event-details {
+    display: flex; flex-direction: column; gap: 15px;
+    margin-bottom: 35px;
+}
+
+.detail-item.glass-box {
+    display: flex; align-items: center;
+    background: rgba(255, 255, 255, 0.05); /* Kính mờ hơn */
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    padding: 15px 20px;
+    border-radius: 15px;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.detail-item.glass-box:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+    border-color: var(--gold-primary);
+}
+
+.icon-wrapper {
+    font-size: 1.8rem; margin-right: 20px;
+    filter: drop-shadow(0 2px 5px rgba(212, 175, 55, 0.5));
+}
+
+.detail-content { display: flex; flex-direction: column; }
+.detail-label { font-size: 0.8rem; text-transform: uppercase; opacity: 0.7; letter-spacing: 1px; margin-bottom: 3px;}
+.detail-value { font-size: 1rem; font-weight: 700; }
+
+/* === BUTTONS (Premium Feel) === */
+.premium-btn {
+    display: inline-block;
+    position: relative;
+    padding: 2px; /* Để hiển thị viền gradient */
+    background: var(--gold-gradient);
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.premium-btn .btn-content {
+    display: block;
+    background: var(--red-ruby); /* Nền nút bên trong */
+    padding: 12px 35px;
+    border-radius: 48px;
+    color: var(--gold-secondary);
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background 0.3s ease;
+}
+
+.premium-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 30px -5px rgba(212, 175, 55, 0.8);
+}
+.premium-btn:hover .btn-content {
+    background: linear-gradient(to bottom, var(--red-ruby), var(--red-deep));
+    color: #fff;
+}
+
+.footer-note { font-size: 0.85rem; opacity: 0.6; margin-top: 30px; font-style: italic;}
+
+/* === MUSIC CONTROL === */
+.music-control-wrapper { margin-top: 25px; }
+.glass-icon-btn {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    color: var(--gold-secondary);
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-main); font-weight: 600; font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+.glass-icon-btn:hover {
+    background: var(--gold-primary);
+    color: var(--red-deep);
+    border-color: transparent;
+}
+
+/* === CSS CHO JS EFFECT (Bụi vàng) === */
+.gold-particle {
+    position: absolute;
+    top: -10px;
+    background: var(--gold-gradient);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    /* Hiệu ứng lấp lánh cho hạt */
+    box-shadow: 0 0 5px var(--gold-primary);
+    animation: goldFall linear infinite;
+}
+
+@keyframes goldFall {
+    0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1;}
+    80% { opacity: 0.8;}
+    100% { transform: translateY(105vh) rotate(360deg) scale(0.5); opacity: 0;}
+}
+
+/* Responsive Mobile */
+@media (max-width: 480px) {
+    .invitation-card.glass-effect { padding: 30px 20px; }
+    .separator-line { max-width: 60px; }
+    .guest-name { font-size: 1.8rem; }
+}
